@@ -1,0 +1,2761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asisten Tugas - Jasa Bantuan Tugas Akademik Profesional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #f1c40f;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: #f4f7f9;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            font-family: var(--font-secondary);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            margin-left: 2rem;
+        }
+
+        .search-container {
+            position: relative;
+            margin-right: 1.5rem;
+        }
+
+        .search-container input {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            width: 200px;
+            transition: width 0.3s;
+        }
+
+        .search-container input:focus {
+            width: 250px;
+        }
+
+        .search-container button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .search-suggestions.show {
+            display: block;
+        }
+
+        .suggestion-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s;
+            color: #333;
+        }
+
+        .suggestion-item:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .suggestion-item:hover .suggestion-product-name,
+        .suggestion-item:hover .suggestion-product-price {
+            color: white;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-category {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            padding: 10px;
+        }
+
+        .suggestion-product {
+            display: flex;
+            align-items: center;
+        }
+
+        .suggestion-product-info {
+            flex: 1;
+        }
+
+        .suggestion-product-name {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .suggestion-product-price {
+            color: var(--secondary-color);
+            font-size: 0.9em;
+        }
+
+        .cart-icon, .hamburger {
+            color: white;
+            font-size: 1.5rem;
+            margin-left: 1.5rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .hamburger {
+            display: none;
+        }
+
+        /* Mobile Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            z-index: 1001;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .sidebar-links {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .sidebar-links li {
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+        
+          /* Hero Slider */
+        .hero {
+            margin-top: 50px;
+            height: 600px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slider {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            animation: slide 16s infinite;
+        }
+
+        .slide {
+            width: 25%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 1.5rem;
+            border-radius: 5px;
+            max-width: 500px;
+        }
+
+        .slide-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(0); }
+            25% { transform: translateX(-25%); }
+            45% { transform: translateX(-25%); }
+            50% { transform: translateX(-50%); }
+            70% { transform: translateX(-50%); }
+            75% { transform: translateX(-75%); }
+            95% { transform: translateX(-75%); }
+            100% { transform: translateX(0); }
+        }
+       
+        /* About Section */
+        .about {
+            padding: 4rem 2rem;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        /* Timeline Styles */
+        .history {
+            padding: 80px 0;
+            background: var(--light-color);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            padding: 20px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-year {
+            position: absolute;
+            width: 100px;
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 18px;
+            top: 20px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-year {
+            right: -120px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-year {
+            left: -120px;
+        }
+
+        .timeline-content {
+            padding: 25px;
+            background: white;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            position: absolute;
+            top: 20px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-icon {
+            right: -85px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-icon {
+            left: -85px;
+        }
+        
+        .timeline-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 22px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Promo Section */
+       /* Promo Section */
+/* Promo Section yang Lebih Rapi dan Elegan (Slider Horizontal) */
+.promo {
+    padding: 5rem 2rem;
+    background-color: var(--light-color);
+}
+
+.promo-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.promo-slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding: 1rem 0;
+    gap: 2rem; /* Jarak antar kartu diperlebar */
+    scrollbar-width: none;
+}
+
+.promo-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.promo-card {
+    flex: 0 0 350px; /* Ukuran kartu diperbesar sedikit */
+    scroll-snap-align: start;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.promo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.promo-image {
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+}
+
+.promo-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease-in-out;
+}
+
+.promo-card:hover .promo-image img {
+    transform: scale(1.05);
+}
+
+.promo-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    z-index: 1;
+}
+
+.promo-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.promo-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.promo-content p {
+    color: #555;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.promo-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease-in-out;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+}
+
+.promo-btn:hover {
+    background-color: var(--accent-color);
+    color: var(--dark-color);
+}
+
+.slider-nav {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+    gap: 1rem;
+}
+
+.slider-nav button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease-in-out;
+    font-size: 1.2rem;
+}
+
+.slider-nav button:hover {
+    background-color: var(--primary-color);
+}
+
+/* Responsive styles for promo section */
+@media (max-width: 768px) {
+    .promo-card {
+        flex: 0 0 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    .promo-card {
+        flex: 0 0 280px;
+    }
+}/* Promo Section yang Lebih Rapi dan Elegan (Slider Horizontal) */
+.promo {
+    padding: 5rem 2rem;
+    background-color: var(--light-color);
+}
+
+.promo-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.promo-slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding: 1rem 0;
+    gap: 2rem; /* Jarak antar kartu diperlebar */
+    scrollbar-width: none;
+}
+
+.promo-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.promo-card {
+    flex: 0 0 350px; /* Ukuran kartu diperbesar sedikit */
+    scroll-snap-align: start;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.promo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.promo-image {
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+}
+
+.promo-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease-in-out;
+}
+
+.promo-card:hover .promo-image img {
+    transform: scale(1.05);
+}
+
+ 
+.promo-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.promo-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.promo-content p {
+    color: #555;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.promo-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease-in-out;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+}
+
+.promo-btn:hover {
+    background-color: var(--accent-color);
+    color: var(--dark-color);
+}
+
+.slider-nav {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+    gap: 1rem;
+}
+
+.slider-nav button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease-in-out;
+    font-size: 1.2rem;
+}
+
+.slider-nav button:hover {
+    background-color: var(--primary-color);
+}
+
+/* Responsive styles for promo section */
+@media (max-width: 768px) {
+    .promo-card {
+        flex: 0 0 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    .promo-card {
+        flex: 0 0 280px;
+    }
+}
+        /* Products Section */
+        .products {
+            padding: 4rem 2rem;
+            background-color: white;
+        }
+
+        .category {
+            margin-bottom: 4rem;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .product-add {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color:#f1c40f;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .product-add:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+        }
+
+        .product-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .product-category {
+            display: inline-block;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            background-color: #f5f5f5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .product-stock {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .product-stock.in-stock {
+            color: var(--success-color);
+        }
+
+        .product-stock.low-stock {
+            color: var(--warning-color);
+        }
+
+        .product-stock.out-stock {
+            color: var(--danger-color);
+        }
+
+        .product-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .buy-btn, .detail-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .buy-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .buy-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        .detail-btn {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+
+        .detail-btn:hover {
+            background-color: #ddd;
+        }
+
+        /* Revisi Section */
+       /* Revisi Section yang Lebih Elegan */
+.revisi {
+    padding: 5rem 2rem;
+    background-color: white; /* Gunakan latar belakang putih */
+}
+
+.revisi-form-container {
+    max-width: 700px; /* Lebar formulir sedikit lebih kecil */
+    margin: 0 auto;
+    background-color: var(--light-color); /* Warna latar belakang kontainer formulir */
+    padding: 3rem; /* Padding lebih besar */
+    border-radius: 15px; /* Sudut lebih melengkung */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Bayangan lebih dalam dan halus */
+    border-top: 5px solid var(--secondary-color); /* Garis atas untuk aksen */
+}
+
+.revisi-form-container p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 1.8rem; /* Jarak antar grup form lebih besar */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.8rem; /* Jarak antara label dan input lebih besar */
+    font-weight: 600; /* Font label lebih tebal */
+    color: var(--primary-color);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem; /* Padding input lebih besar */
+    border: 1px solid #ccc; /* Warna border lebih netral */
+    border-radius: 8px; /* Sudut input lebih melengkung */
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2); /* Efek fokus yang elegan */
+}
+
+.form-group textarea {
+    min-height: 150px; /* Tinggi textarea lebih besar */
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%; /* Tombol submit full-width */
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 1rem; /* Padding tombol lebih besar */
+    border-radius: 8px;
+    font-weight: 700; /* Font tombol lebih tebal */
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-2px); /* Efek naik saat hover */
+}
+
+.required-field {
+    border-color: var(--danger-color) !important;
+}
+
+/* Responsiveness untuk form */
+@media (max-width: 576px) {
+    .revisi-form-container {
+        padding: 2rem 1.5rem;
+    }
+}
+        /* Testimonials Section */
+        .testimonials {
+            padding: 4rem 2rem;
+            background-color: #f4f7f9;
+        }
+
+        .testimonial-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x mandatory;
+            padding: 1rem 0;
+            gap: 1.5rem;
+            scrollbar-width: none;
+        }
+
+        .testimonial-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonial-card {
+            flex: 0 0 350px;
+            scroll-snap-align: start;
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+
+        .author-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .testimonial-nav button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .testimonial-nav button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1e272e;
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .footer-logo span {
+            color: var(--secondary-color);
+        }
+
+        .footer-about p {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .footer-social a:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h3::after, .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .contact-icon {
+            margin-right: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1002;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 800px;
+            width: 90%;
+            position: relative;
+            animation: modalopen 0.5s;
+        }
+
+        @keyframes modalopen {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        /* Cart Modal */
+        .cart-items {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 2rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        
+        .cart-item-price {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cart-quantity-btn {
+            background-color: var(--light-color);
+            border: 1px solid #ccc;
+            padding: 0.2rem 0.5rem;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .cart-quantity-btn:hover {
+            background-color: #ddd;
+        }
+
+        .cart-quantity-btn.minus:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .cart-item-remove {
+            color: var(--danger-color);
+            cursor: pointer;
+        }
+
+        .cart-summary {
+            margin-top: 2rem;
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+        }
+
+        .checkout-btn:hover {
+            background-color: #219653;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+            color: #777;
+        }
+        
+        /* Bidang Keahlian Section */
+        /* Bidang Keahlian Section yang Lebih Elegan */
+.bidang-keahlian {
+    padding: 5rem 2rem;
+    background-color: white; /* Latar belakang putih agar bersih */
+}
+
+.bidang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2.5rem; /* Jarak antar kartu lebih besar */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.bidang-card {
+    background-color: white; /* Latar belakang abu-abu terang */
+    border-radius: 15px; /* Sudut lebih melengkung */
+    padding: 2.5rem 1.5rem; /* Padding lebih besar */
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Bayangan halus */
+    transition: all 0.4s ease-in-out; /* Animasi transisi yang lebih halus */
+    position: relative;
+    overflow: hidden;
+}
+
+.bidang-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    transform: scale(0);
+    opacity: 0;
+    transition: all 0.4s ease-in-out;
+    z-index: 0;
+    border-radius: 15px;
+}
+
+.bidang-card:hover::before {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.bidang-card:hover {
+    color: white; /* Ubah warna teks menjadi putih saat hover */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); /* Bayangan lebih dalam saat hover */
+}
+
+.bidang-card .bidang-icon {
+    font-size: 3.5rem; /* Ukuran ikon lebih besar */
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+    transition: color 0.4s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+
+.bidang-card:hover .bidang-icon {
+    color: var(--accent-color); /* Ubah warna ikon saat hover */
+}
+
+.bidang-card h4 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    transition: color 0.4s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+
+.bidang-card:hover h4 {
+    color: white; /* Ubah warna judul saat hover */
+}
+
+/* Responsive styles for bidang keahlian */
+@media (max-width: 768px) {
+    .bidang-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .bidang-card {
+        padding: 2rem 1rem;
+    }
+    .bidang-card .bidang-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    .bidang-card h4 {
+        font-size: 1.2rem;
+    }
+}
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .nav-links, .search-container {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .logo {
+                font-size: 1.5rem;
+            }
+            .timeline::before {
+                left: 40px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 80px;
+                padding-right: 20px;
+            }
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            .timeline-year {
+                left: 0 !important;
+                right: auto !important;
+                top: -25px;
+            }
+            .timeline-icon {
+                left: 10px !important;
+                right: auto !important;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero {
+                height: 400px;
+                margin-top: 60px;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .about-content {
+                flex-direction: column;
+            }
+            .product-grid, .bidang-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 576px) {
+            header {
+                padding: 1rem;
+            }
+            .logo {
+                font-size: 1.2rem;
+            }
+            .hero {
+                height: 300px;
+                margin-top: 70px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        .sidebar .search-container-mobile {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .sidebar .search-container-mobile input {
+            flex: 1;
+            padding: 0.5rem;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+        }
+        .sidebar .search-container-mobile button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-left: 0.5rem;
+        }
+        .sidebar .search-suggestions {
+            width: 100%;
+            left: auto;
+            right: auto;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Asisten <span>Tugas</span></a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang Kami</a></li>
+                <li><a href="#products">Layanan</a></li>
+                <li><a href="#revisi">Revisi</a></li>
+                <li><a href="#testimonials">Testimoni</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <div class="header-icons">
+                <div class="search-container">
+                    <input type="text" placeholder="Cari layanan..." id="search-input" autocomplete="off">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                    <div class="search-suggestions" id="search-suggestions"></div>
+                </div>
+                <div class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-close" id="sidebar-close">
+            <i class="fas fa-times"></i>
+        </div>
+        <div class="search-container-mobile">
+            <input type="text" placeholder="Cari layanan..." id="search-input-mobile" autocomplete="off">
+            <button id="search-btn-mobile"><i class="fas fa-search"></i></button>
+            <div class="search-suggestions" id="search-suggestions-mobile"></div>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="#about">Tentang Kami</a></li>
+            <li><a href="#products">Layanan</a></li>
+            <li><a href="#revisi">Revisi</a></li>
+            <li><a href="#testimonials">Testimoni</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </div>
+    
+   <section class="hero" id="home">
+        <div class="slider">
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1511629091441-ee46146481b6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGFrYWRlbWlrfGVufDB8fDB8fHww" alt="Jasa Skripsi">
+                <div class="slide-content">
+                    <h2>Bantuan Tugas Akademik Profesional</h2>
+                    <p>Fokus pada studi Anda, biarkan kami yang mengurus tugas Anda!</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://plus.unsplash.com/premium_photo-1684444605542-93725082d214?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Makalah dan Jurnal">
+                <div class="slide-content">
+                    <h2>Solusi Cepat untuk Makalah & Jurnal</h2>
+                    <p>Kami membantu Anda menyusun makalah dan artikel ilmiah berkualitas tinggi.</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Tugas Mata Kuliah">
+                <div class="slide-content">
+                    <h2>Tugas Mata Kuliah Terjamin</h2>
+                    <p>Kami memastikan semua tugas mata kuliah Anda selesai tepat waktu dengan hasil memuaskan.</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Tugas Akhir">
+                <div class="slide-content">
+                    <h2>Bimbingan Tugas Akhir & Skripsi</h2>
+                    <p>Dapatkan panduan dan dukungan profesional untuk tugas akhir Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="section-title">Tentang Kami</h2>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Tentang Asisten Tugas">
+            </div>
+            <div class="about-text">
+                <h3>Solusi Tepat untuk Kesulitan Akademik</h3>
+                <p>Asisten Tugas didirikan untuk menjadi mitra terpercaya bagi para mahasiswa dalam menaklukkan tantangan tugas-tugas akademik. Kami memahami tekanan dan tuntutan perkuliahan, dan kami berkomitmen untuk menyediakan bantuan berkualitas tinggi yang etis dan profesional.</p>
+                <p>Tim kami terdiri dari para ahli di berbagai bidang ilmu yang siap membantu Anda, mulai dari tugas harian hingga proyek akhir yang kompleks. Kami menjunjung tinggi kerahasiaan data, orisinalitas, dan ketepatan waktu. Dengan Asisten Tugas, Anda bisa lebih fokus pada proses belajar dan meraih prestasi akademik yang gemilang.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="history">
+        <div class="container">
+            <h2 class="section-title">Perjalanan Kami</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-content">
+                        <h3>Berdiri dan Memulai</h3>
+                        <p>Asisten Tugas didirikan sebagai layanan kecil untuk membantu teman-teman di kampus. Fokus awal kami adalah tugas-tugas dasar dan makalah.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <h3>Ekspansi Layanan</h3>
+                        <p>Karena tingginya permintaan, kami mulai merekrut lebih banyak ahli di berbagai bidang. Layanan diperluas mencakup skripsi, tugas akhir, dan analisis kasus.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-content">
+                        <h3>Jangkauan Nasional</h3>
+                        <p>Kami meluncurkan platform online dan berhasil menjangkau ribuan mahasiswa di seluruh Indonesia, menjadi mitra terpercaya dalam dunia akademik.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <section class="promo">
+        <h2 class="section-title">Promo Layanan</h2>
+        <div class="promo-container">
+            <div class="promo-slider" id="promo-slider">
+                </div>
+            <div class="slider-nav">
+                <button id="promo-prev"><i class="fas fa-chevron-left"></i></button>
+                <button id="promo-next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+   
+    <section class="products" id="products">
+        <h2 class="section-title">Layanan Kami</h2>
+        
+        <div class="category">
+            <h3 class="category-title">Tugas Akademik</h3>
+            <div class="product-grid" id="tugas-akademik">
+                </div>
+        </div>
+        <div class="category">
+    <h3 class="category-title">Tugas Non-Akademik</h3>
+    <div class="product-grid" id="tugas-non-akademik">
+    </div>
+</div>
+        <div class="category">
+            <h3 class="category-title">Karya Ilmiah</h3>
+            <div class="product-grid" id="karya-ilmiah">
+                </div>
+        </div>
+        <div class="category">
+    <h3 class="category-title">Tugas Lomba</h3>
+    <div class="product-grid" id="tugas-lomba">
+    </div>
+    
+    
+</div>
+    </section>
+    
+    <section class="bidang-keahlian">
+        <h2 class="section-title">Bidang Keahlian</h2>
+        <div class="bidang-grid">
+            <div class="bidang-card">
+                <div class="bidang-icon"><i class="fas fa-lightbulb"></i></div>
+                <h4>Inovasi & Bisnis</h4>
+            </div>
+            <div class="bidang-card">
+                <div class="bidang-icon"><i class="fas fa-calculator"></i></div>
+                <h4>Akuntansi & Keuangan</h4>
+            </div>
+            <div class="bidang-card">
+                <div class="bidang-icon"><i class="fas fa-chart-line"></i></div>
+                <h4>Strategi Bisnis & Operasional</h4>
+            </div>
+            <div class="bidang-card">
+                <div class="bidang-icon"><i class="fas fa-chart-pie"></i></div>
+                <h4>Ekonomi & Pemasaran</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="revisi" id="revisi">
+        <h2 class="section-title">Formulir Revisi</h2>
+        <div class="revisi-form-container">
+            <p>Jika ada pekerjaan yang perlu direvisi, silakan isi formulir di bawah ini dengan detail agar kami dapat membantu Anda dengan lebih baik.</p>
+   <form id="revisi-form">
+    <div class="form-group">
+        <label for="revisi-order-id">ID Pemesanan</label>
+        <input type="text" id="revisi-order-id" placeholder="Masukkan ID Pemesanan" required>
+    </div>
+    <div class="form-group">
+        <label for="revisi-name">Nama Lengkap</label>
+        <input type="text" id="revisi-name" required>
+    </div>
+    <div class="form-group">
+        <label for="revisi-phone">Nomor WhatsApp</label>
+        <input type="tel" id="revisi-phone" required>
+    </div>
+    <div class="form-group">
+        <label for="revisi-universitas">Nama Universitas</label>
+        <select id="revisi-universitas" required></select>
+    </div>
+    <div class="form-group">
+        <label for="revisi-fakultas">Fakultas</label>
+        <select id="revisi-fakultas" required></select>
+    </div>
+    <div class="form-group">
+        <label for="revisi-jurusan">Jurusan</label>
+        <select id="revisi-jurusan" required></select>
+    </div>
+    <div class="form-group">
+        <label for="revisi-link">Link Drive Kerja Lama</label>
+        <input type="url" id="revisi-link" placeholder="Contoh: https://drive.google.com/folder" required>
+    </div>
+    <div class="form-group">
+        <label for="revisi-produk">Jenis Produk/Tugas yang Direvisi</label>
+        <select id="revisi-produk" required>
+            <option value="">Pilih Jenis Tugas</option>
+            <option value="Makalah Akademik">Makalah Akademik</option>
+            <option value="Tugas Mata Kuliah">Tugas Mata Kuliah</option>
+            <option value="UAS/UTS">UAS/UTS</option>
+            <option value="Laporan Praktikum">Laporan Praktikum</option>
+            <option value="Artikel Ilmiah">Artikel Ilmiah</option>
+            <option value="Soal Quiz">Soal Quiz</option>
+            <option value="Metodologi Penelitian">Metodologi Penelitian</option>
+            <option value="Analisis Kasus">Analisis Kasus</option>
+            <option value="Lainnya">Lainnya</option>
+        </select>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label for="revisi-deadline-date">Deadline Revisi (Tanggal)</label>
+            <input type="date" id="revisi-deadline-date" required>
+        </div>
+        <div class="form-group">
+            <label for="revisi-deadline-time">Deadline Revisi (Jam)</label>
+            <input type="time" id="revisi-deadline-time" required>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="revisi-keterangan">Keterangan Detail Revisi</label>
+        <textarea id="revisi-keterangan" rows="6" placeholder="Jelaskan secara rinci bagian mana yang perlu direvisi, masukan dari dosen, atau ekspektasi Anda setelah revisi." required></textarea>
+    </div>
+    <button type="submit" class="submit-btn" id="submit-revisi">Ajukan Revisi</button>
+</form>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">Testimoni Klien</h2>
+        <div class="testimonial-container">
+            <div class="testimonial-slider" id="testimonial-slider">
+                </div>
+            <div class="testimonial-nav">
+                <button id="testimonial-prev"><i class="fas fa-chevron-left"></i></button>
+                <button id="testimonial-next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">Asisten <span>Tugas</span></div>
+                <p>Asisten Tugas adalah platform andalan untuk membantu mahasiswa menyelesaikan tugas-tugas akademik. Kami menyediakan layanan berkualitas, cepat, dan terpercaya.</p>
+                <div class="footer-social">
+                    <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Tautan Cepat</h3>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#products">Layanan</a></li>
+                    <li><a href="#revisi">Revisi</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Hubungi Kami</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <p>+62 889-8545-4681</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <p>contact@asistentugas.com</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <p>Jam Kerja: 08.00 - 20.00 WIB</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Asisten Tugas. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Keranjang Belanja</h2>
+            <div class="cart-items" id="cart-items">
+                <div class="empty-cart">
+                    <p>Keranjang Anda kosong.</p>
+                </div>
+            </div>
+       <div class="cart-summary" id="cart-summary" style="display: none;">
+    <div class="form-group">
+        <label for="checkout-name">Nama Lengkap</label>
+        <input type="text" id="checkout-name" required>
+    </div>
+    <div class="form-group">
+        <label for="checkout-phone">Nomor WhatsApp</label>
+        <input type="tel" id="checkout-phone" required>
+    </div>
+    <div class="form-group">
+        <label for="checkout-link">Link Drive Soal</label>
+        <input type="url" id="checkout-link" placeholder="Contoh: https://drive.google.com/folder">
+    </div>
+    <div class="form-group">
+        <label for="checkout-email">Email</label>
+        <input type="email" id="checkout-email" required>
+    </div>
+    <div class="form-group">
+        <label for="checkout-nim">NIM (Nomor Induk Mahasiswa)</label>
+        <input type="text" id="checkout-nim" required>
+    </div>
+    <div class="form-group">
+        <label for="checkout-jurusan">Jurusan</label>
+        <select id="checkout-jurusan" required></select>
+    </div>
+    <div class="form-group">
+        <label for="checkout-fakultas">Fakultas</label>
+        <select id="checkout-fakultas" required></select>
+    </div>
+    <div class="form-group">
+        <label for="checkout-universitas">Nama Universitas</label>
+        <select id="checkout-universitas" required></select>
+    </div>
+    <div class="form-group">
+        <label for="checkout-deadline-date">Deadline Pengumpulan</label>
+        <input type="date" id="checkout-deadline-date" required>
+    </div>
+    <div class="form-group">
+        <label for="checkout-deadline-time">Jam Pengumpulan</label>
+        <input type="time" id="checkout-deadline-time" required>
+    </div>
+    <div class="form-group">
+        <label for="checkout-payment-method">Metode Pembayaran</label>
+        <select id="checkout-payment-method" required>
+            <option value="">Pilih Metode Pembayaran</option>
+        </select>
+    </div>
+    <div class="form-group">
+            <label for="checkout-keterangan">Keterangan</label>
+            <textarea id="checkout-keterangan" rows="3" placeholder="Contoh: Lampirkan gambar pendukung, instruksi tambahan, dll."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="checkout-format">Format Pengumpulan</label>
+            <select id="checkout-format" required>
+                <option value="">Pilih format</option>
+                <option value="PDF">PDF</option>
+                <option value="PPT">PPT</option>
+                <option value="DOC">DOC</option>
+                <option value="XLS">XLS</option>
+                <option value="ZIP">ZIP (File Terkompresi)</option>
+                <option value="JPG">JPG</option>
+                <option value="PNG">PNG</option>
+                <option value="MP4">MP4 (Video)</option>
+                <option value="MP3">MP3 (Audio)</option>
+                <option value="CSV">CSV</option>
+                <option value="TXT">TXT</option>
+                <option value="Lainnya">Lainnya</option>
+            </select>
+        </div>
+    <div class="summary-row">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal">Rp 0</span>
+    </div>
+    <div id="discount-row">
+        <div class="summary-row">
+            <span>Diskon:</span>
+            <span id="cart-discount">Rp 0</span>
+        </div>
+    </div>
+    <div class="summary-row summary-total">
+        <span>Total:</span>
+        <span id="cart-total">Rp 0</span>
+    </div>
+    <button class="checkout-btn" id="checkout-btn">Lanjut ke WhatsApp</button>
+</div>  </div>
+    </div>
+    <div class="modal" id="detail-modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2 class="modal-title">Status Pengerjaan</h2>
+        <div class="modal-body" style="text-align: center; padding: 2rem;">
+            <p style="font-size: 1.5rem; font-weight: bold; color: var(--success-color);">Pengerjaan Ready!</p>
+            <p style="margin-top: 1rem;">Anda dapat segera memesan layanan ini.</p>
+        </div>
+    </div>
+</div>
+   <a href="https://wa.me/6288985454681?text=Halo%2C%20saya%20tertarik%20dengan%20layanan%20Asisten%20Tugas.%20Mohon%20informasi%20lebih%20lanjut." class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a> 
+
+<script>
+    const WA_NUMBER = "6288985454681";
+
+    // Mobile Sidebar Toggle
+    const hamburger = document.getElementById('hamburger');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarClose = document.getElementById('sidebar-close');
+
+    hamburger.addEventListener('click', () => {
+        sidebar.classList.add('active');
+    });
+
+    sidebarClose.addEventListener('click', () => {
+        sidebar.classList.remove('active');
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 992) {
+            sidebar.classList.remove('active');
+        }
+    });
+
+    
+    
+    const promos = [
+           { id: 1, title: 'Diskon Tugas Akademik', discount: 0.10, description: 'Dapatkan diskon khusus untuk tugas akademik pertama Anda.', image: 'https://images.unsplash.com/photo-1483546363825-7ebf25fb7513?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8am91cm5hbHxlbnwwfHwwfHx8MA%3D%3D', category: 'tugas-akademik' },
+     
+    { id: 5, title: 'Diskon Karya Ilmiah', discount: 0.10, description: 'Diskon 10% untuk semua layanan di kategori Karya Ilmiah.', image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YXJ0aWNsZXxlbnwwfHwwfHx8MA%3D%3D', category: 'karya-ilmiah' },
+    { id: 6, title: 'Promo Lomba', discount: 0.20, description: 'Diskon 20% untuk semua layanan Tugas Lomba.', image: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=812&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', category: 'tugas-lomba' },
+    { id: 7, title: 'Promo Non-Akademik', discount: 0.12, description: 'Diskon 12% untuk semua layanan Tugas Non-Akademik.', image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cGl0Y2hpbmd8ZW58MHx8MHx8fDA%3D', category: 'tugas-non-akademik' }
+];
+
+    const promoSlider = document.getElementById('promo-slider');
+    const promoPrev = document.getElementById('promo-prev');
+    const promoNext = document.getElementById('promo-next');
+    let claimedPromos = []; // Gunakan array untuk menyimpan promo yang diklaim
+
+    function renderPromos() {
+        promoSlider.innerHTML = '';
+        promos.forEach(promo => {
+            const promoCard = document.createElement('div');
+            promoCard.className = 'promo-card';
+            promoCard.dataset.id = promo.id;
+            promoCard.dataset.category = promo.category;
+
+            let badgeContent = '';
+            if (promo.discount > 0) {
+                badgeContent = `Diskon ${promo.discount * 100}%`;
+            } else if (promo.discountText) {
+                badgeContent = promo.discountText;
+            }
+
+            const promoBadge = badgeContent ? `<div class="promo-badge">${badgeContent}</div>` : '';
+
+            promoCard.innerHTML = `
+                <div class="promo-image">
+                    <img src="${promo.image}" alt="${promo.title}">
+                    ${promoBadge}
+                </div>
+                <div class="promo-content">
+                    <h3>${promo.title}</h3>
+                    <p>${promo.description}</p>
+                    <button class="promo-btn">Klaim Promo</button>
+                </div>
+            `;
+            promoSlider.appendChild(promoCard);
+
+            promoCard.querySelector('.promo-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+
+                const promoId = parseInt(promoCard.dataset.id);
+                const promoToClaim = promos.find(p => p.id === promoId);
+
+                // Cek apakah promo sudah diklaim sebelumnya
+                const isAlreadyClaimed = claimedPromos.some(p => p.id === promoToClaim.id);
+
+                if (isAlreadyClaimed) {
+                    alert(`Promo "${promoToClaim.title}" sudah kamu klaim.`);
+                } else {
+                    claimedPromos.push(promoToClaim);
+                    promoCard.classList.add('selected');
+                    alert(`Promo "${promoToClaim.title}" telah diklaim! Diskon akan diterapkan di keranjang belanja.`);
+                }
+                
+                updateCart(); // Panggil updateCart setelah promo diklaim atau diperbarui
+            });
+        });
+    }
+
+    renderPromos();
+
+    promoPrev.addEventListener('click', () => {
+        promoSlider.scrollBy({ left: -350, behavior: 'smooth' });
+    });
+
+    promoNext.addEventListener('click', () => {
+        promoSlider.scrollBy({ left: 350, behavior: 'smooth' });
+    });
+
+    const searchInput = document.getElementById('search-input');
+    const searchInputMobile = document.getElementById('search-input-mobile');
+    const searchBtn = document.getElementById('search-btn');
+    const searchBtnMobile = document.getElementById('search-btn-mobile');
+    const searchSuggestions = document.getElementById('search-suggestions');
+    const searchSuggestionsMobile = document.getElementById('search-suggestions-mobile');
+
+   const products = {
+    'tugas-akademik': [
+        { id: 1, name: 'Makalah Akademik', price: 150000, category: 'Tugas Akademik', image: 'https://images.pexels.com/photos/3401403/pexels-photo-3401403.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 2, name: 'Tugas Mata Kuliah', price: 120000, category: 'Tugas Akademik', image: 'https://images.pexels.com/photos/4050302/pexels-photo-4050302.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 3, name: 'Analisis Kasus (Case Analysis)', price: 200000, category: 'Tugas Akademik', image: 'https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 4, name: 'Tugas Bisnis Plan', price: 180000, category: 'Tugas Akademik', image: 'https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 5, name: 'Soal Quiz', price: 60000, category: 'Tugas Akademik', image: 'https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 6, name: 'Laporan Praktikum', price: 170000, category: 'Tugas Akademik', image: 'https://images.unsplash.com/photo-1694160744683-54646352f15b?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+        { id: 10, name: 'Tugas Presentasi', price: 140000, category: 'Tugas Akademik', image: 'https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 11, name: 'Tugas Ringkasan Jurnal', price: 110000, category: 'Tugas Akademik', image: 'https://images.pexels.com/photos/380769/pexels-photo-380769.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' }
+    ],
+    'karya-ilmiah': [
+        { id: 7, name: 'Artikel Ilmiah', price: 210000, category: 'Karya Ilmiah', image: 'https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 8, name: 'Metodologi Penelitian', price: 190000, category: 'Karya Ilmiah', image: 'https://images.pexels.com/photos/357514/pexels-photo-357514.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 9, name: 'Skripsi', price: 250000, category: 'Karya Ilmiah', image: 'https://images.unsplash.com/photo-1618393677158-d374ee3a5ba9?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8am91cm5hbCUyMHNjaWVuY2V8ZW58MHx8MHx8fDA%3D' },
+        { id: 12, name: 'Jurnal Internasional', price: 300000, category: 'Karya Ilmiah', image: 'https://images.unsplash.com/photo-1558174685-430919a96c8d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8am91cm5hbCUyMHNjaWVuY2V8ZW58MHx8MHx8fDA%3D' }
+    ],
+    'tugas-lomba': [
+        { id: 13, name: 'Lomba Business Plan', price: 350000, category: 'Tugas Lomba', image: 'https://images.pexels.com/photos/1036856/pexels-photo-1036856.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 14, name: 'Lomba Essay', price: 280000, category: 'Tugas Lomba', image: 'https://images.unsplash.com/photo-1618393677853-9430326eb226?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8am91cm5hbCUyMHNjaWVuY2V8ZW58MHx8MHx8fDA%3D' },
+        { id: 15, name: 'Lomba LKTI', price: 400000, category: 'Tugas Lomba', image: 'https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 16, name: 'Lomba Business Case', price: 450000, category: 'Tugas Lomba', image: 'https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' }
+    ],
+    'tugas-non-akademik': [
+        { id: 17, name: 'Tugas Magang', price: 250000, category: 'Tugas Non-Akademik', image: 'https://images.pexels.com/photos/3401403/pexels-photo-3401403.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 18, name: 'Tugas PKL', price: 220000, category: 'Tugas Non-Akademik', image: 'https://images.pexels.com/photos/4050302/pexels-photo-4050302.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 19, name: 'Tugas KKN', price: 300000, category: 'Tugas Non-Akademik', image: 'https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' },
+        { id: 20, name: 'Tugas Pengembangan Desa', price: 320000, category: 'Tugas Non-Akademik', image: 'https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2' }
+    ]
+}; 
+    function renderProducts() {
+        Object.keys(products).forEach(categoryKey => {
+            const container = document.getElementById(categoryKey);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            products[categoryKey].forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.dataset.id = product.id;
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="product-add">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3>${product.name}</h3>
+                        <span class="product-category">${product.category}</span>
+                        <div class="product-price">Rp ${product.price.toLocaleString('id-ID')}</div>
+                        <div class="product-btns">
+                            <button class="buy-btn">Pesan Sekarang</button>
+                            <button class="detail-btn">Detail</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(productCard);
+            });
+        });
+    }
+    
+    renderProducts();
+
+    function searchProducts(term) {
+        term = term.toLowerCase();
+        const allProducts = Object.values(products).flat();
+        return allProducts.filter(product =>
+            product.name.toLowerCase().includes(term) ||
+            product.category.toLowerCase().includes(term)
+        );
+    }
+
+    function showSearchSuggestions(term, suggestionsContainer) {
+        if (!term || term.length < 2) {
+            suggestionsContainer.classList.remove('show');
+            return;
+        }
+
+        const results = searchProducts(term);
+        let html = '';
+
+        if (results.length > 0) {
+            html += `<div class="suggestion-category">Produk</div>`;
+            results.slice(0, 20).forEach(product => {
+                html += `
+                    <div class="suggestion-item suggestion-product" data-product-id="${product.id}">
+                        <div class="suggestion-product-info">
+                            <div class="suggestion-product-name">${product.name}</div>
+                            <div class="suggestion-product-price">Rp ${product.price.toLocaleString('id-ID')}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        } else {
+            html = '<div class="suggestion-item">Tidak ditemukan hasil</div>';
+        }
+
+        suggestionsContainer.innerHTML = html;
+        suggestionsContainer.classList.add('show');
+    }
+
+    function scrollToProduct(productId) {
+        const productElement = document.querySelector(`.product-card[data-id="${productId}"]`);
+        if (productElement) {
+            productElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            productElement.style.boxShadow = '0 0 0 3px rgba(52, 152, 219, 0.5)';
+            setTimeout(() => {
+                productElement.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            }, 2000);
+        }
+    }
+
+    function handleSearch(term) {
+        const results = searchProducts(term);
+        if (results.length > 0) {
+            if (results.length === 1) {
+                scrollToProduct(results[0].id);
+            } else {
+                alert(`Ditemukan ${results.length} hasil untuk "${term}". Silakan scroll untuk melihat semua produk.`)
+            }
+        } else {
+            alert(`Tidak ditemukan layanan untuk "${term}"`);
+        }
+    }
+
+    searchInput.addEventListener('input', (e) => showSearchSuggestions(e.target.value.trim(), searchSuggestions));
+    searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            handleSearch(searchInput.value.trim());
+            searchSuggestions.classList.remove('show');
+        }
+    });
+    searchBtn.addEventListener('click', () => {
+        handleSearch(searchInput.value.trim());
+        searchSuggestions.classList.remove('show');
+    });
+    searchSuggestions.addEventListener('click', (e) => {
+        const suggestionItem = e.target.closest('.suggestion-item');
+        if (suggestionItem) {
+            const productId = suggestionItem.dataset.productId;
+            if (productId) {
+                scrollToProduct(productId);
+            }
+            searchSuggestions.classList.remove('show');
+        }
+    });
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-container')) {
+            searchSuggestions.classList.remove('show');
+        }
+    });
+
+    const detailModal = document.getElementById('detail-modal');
+
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('detail-btn')) {
+            detailModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+    });
+
+    detailModal.querySelector('.close-modal').addEventListener('click', () => {
+        detailModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target === detailModal) {
+            detailModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+
+    searchInputMobile.addEventListener('input', (e) => showSearchSuggestions(e.target.value.trim(), searchSuggestionsMobile));
+    searchBtnMobile.addEventListener('click', () => {
+        handleSearch(searchInputMobile.value.trim());
+        searchSuggestionsMobile.classList.remove('show');
+    });
+    searchSuggestionsMobile.addEventListener('click', (e) => {
+        const suggestionItem = e.target.closest('.suggestion-item');
+        if (suggestionItem) {
+            const productId = suggestionItem.dataset.productId;
+            if (productId) {
+                scrollToProduct(productId);
+                sidebar.classList.remove('active');
+            }
+            searchSuggestionsMobile.classList.remove('show');
+        }
+    });
+
+    const modals = {
+        'cart-icon': document.getElementById('cart-modal')
+    };
+    const modalBtns = {
+        'cart-icon': document.getElementById('cart-icon')
+    };
+    const closeModalBtns = document.querySelectorAll('.close-modal');
+
+    Object.keys(modalBtns).forEach(key => {
+        modalBtns[key].addEventListener('click', () => {
+            modals[key].style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    closeModalBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            btn.closest('.modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal')) {
+            e.target.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+
+    let cart = [];
+    const cartCount = document.querySelector('.cart-count');
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartSummary = document.getElementById('cart-summary');
+    const cartSubtotal = document.getElementById('cart-subtotal');
+    const cartDiscount = document.getElementById('cart-discount');
+    const cartTotal = document.getElementById('cart-total');
+
+    function addToCart(productId, quantity = 1) {
+        const allProducts = Object.values(products).flat();
+        const product = allProducts.find(p => p.id === productId);
+
+        if (!product) return;
+
+        const existingItem = cart.find(item => item.id === productId);
+        if (existingItem) {
+            existingItem.quantity += quantity;
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                category: product.category,
+                image: product.image,
+                quantity: quantity
+            });
+        }
+        updateCart();
+    }
+    const universities = [
+        "Universitas Indonesia", "Institut Teknologi Bandung", "Universitas Gadjah Mada", "Universitas Airlangga", "Universitas Diponegoro",
+        "Institut Pertanian Bogor", "Universitas Padjadjaran", "Institut Teknologi Sepuluh Nopember", "Universitas Hasanuddin",
+        "Universitas Brawijaya", "Universitas Sebelas Maret", "Universitas Negeri Yogyakarta", "Universitas Pendidikan Indonesia",
+        "Universitas Jenderal Soedirman", "Universitas Syiah Kuala", "Universitas Sriwijaya", "Universitas Sumatera Utara",
+        "Universitas Andalas", "Universitas Riau", "Universitas Jambi", "Universitas Lampung", "Universitas Mataram",
+        "Universitas Udayana", "Universitas Mulawarman", "Universitas Lambung Mangkurat", "Universitas Cenderawasih",
+        "Universitas Pattimura", "Universitas Negeri Malang", "Universitas Negeri Surabaya", "Universitas Terbuka",
+        "Universitas Bina Nusantara", "Universitas Mercu Buana", "Universitas Trisakti", "Universitas Gunadarma",
+        "Universitas Kristen Satya Wacana", "Universitas Atma Jaya Yogyakarta", "Universitas Katolik Parahyangan",
+        "Telkom University", "Swiss German University", "Prasetiya Mulya University", "London School of Public Relations",
+        "Universitas Islam Indonesia", "Universitas Muhammadiyah Yogyakarta", "Universitas Pembangunan Nasional Veteran Yogyakarta",
+        "Universitas Islam Negeri Sunan Kalijaga", "Universitas Sanata Dharma", "Universitas Kristen Duta Wacana",
+        "Universitas Ahmad Dahlan", "Universitas Teknologi Yogyakarta"
+    ];
+
+    const faculties = [
+        "Fakultas Ekonomi dan Bisnis", "Fakultas Teknik", "Fakultas Ilmu Sosial dan Ilmu Politik", "Fakultas Hukum",
+        "Fakultas Kedokteran", "Fakultas Ilmu Komputer", "Fakultas Sastra", "Fakultas Pertanian", "Fakultas Kehutanan",
+        "Fakultas Perikanan dan Ilmu Kelautan", "Fakultas Ilmu Budaya", "Fakultas Matematika dan Ilmu Pengetahuan Alam",
+        "Fakultas Ilmu Kesehatan", "Fakultas Farmasi", "Fakultas Kedokteran Gigi", "Fakultas Psikologi",
+        "Fakultas Ilmu Pendidikan", "Fakultas Seni Rupa dan Desain", "Fakultas Filsafat", "Fakultas Teknologi Pertanian"
+    ];
+
+    const majors = [
+        "Akuntansi", "Manajemen", "Ilmu Ekonomi", "Bisnis Internasional", "Pemasaran",
+        "Teknik Sipil", "Teknik Mesin", "Teknik Elektro", "Teknik Informatika", "Sistem Informasi",
+        "Ilmu Komunikasi", "Hubungan Internasional", "Administrasi Publik", "Sosiologi", "Hukum",
+        "Kedokteran Umum", "Ilmu Keperawatan", "Kesehatan Masyarakat", "Gizi", "Farmasi",
+        "Psikologi", "Pendidikan Guru Sekolah Dasar", "Pendidikan Bahasa Inggris", "Seni Rupa", "Desain Komunikasi Visual",
+        "Matematika", "Fisika", "Kimia", "Biologi", "Statistika"
+    ];
+
+    const paymentMethods = {
+        'E-Wallet': ['DANA', 'OVO'],
+        'E-Banking': ['BNI', 'BCA', 'BRI', 'Mandiri', 'CIMB Niaga', 'BSI', 'Permata', 'BTN']
+    };
+
+    function populateDropdown(selectElement, data) {
+        selectElement.innerHTML = '<option value="">Pilih...</option>';
+        if (Array.isArray(data)) {
+            data.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item;
+                option.textContent = item;
+                selectElement.appendChild(option);
+            });
+        } else {
+            Object.keys(data).forEach(group => {
+                const optgroup = document.createElement('optgroup');
+                optgroup.label = group;
+                data[group].forEach(item => {
+                    const option = document.createElement('option');
+                    option.value = item;
+                    option.textContent = item;
+                    optgroup.appendChild(option);
+                });
+                selectElement.appendChild(optgroup);
+            });
+        }
+    }
+    
+    function updateCart() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = '<div class="empty-cart"><p>Keranjang Anda kosong.</p></div>';
+            cartSummary.style.display = 'none';
+            claimedPromos = []; // Hapus semua promo jika keranjang kosong
+        } else {
+            cartItemsContainer.innerHTML = '';
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-quantity" data-id="${item.id}">
+                            <button class="cart-quantity-btn minus">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="cart-quantity-btn plus">+</button>
+                        </div>
+                        <div class="cart-item-price">Rp ${(item.price * item.quantity).toLocaleString('id-ID')}</div>
+                    </div>
+                    <div class="cart-item-remove" data-id="${item.id}">
+                        <i class="fas fa-trash"></i>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItem);
+            });
+            cartSummary.style.display = 'block';
+        }
+
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        let totalDiscountAmount = 0;
+        let discountDetails = '';
+
+        // Filter promo yang masih berlaku di keranjang
+        const validPromos = claimedPromos.filter(promo => {
+            return cart.some(item => {
+                const productDetail = Object.values(products).flat().find(p => p.id === item.id);
+                if (productDetail) {
+                    return productDetail.category.toLowerCase().replace(/\s/g, '-') === promo.category;
+                }
+                return false;
+            });
+        });
+        
+        // Hapus promo yang sudah tidak valid
+        claimedPromos = validPromos;
+        document.querySelectorAll('.promo-card').forEach(card => {
+            const promoId = parseInt(card.dataset.id);
+            if (claimedPromos.some(p => p.id === promoId)) {
+                card.classList.add('selected');
+            } else {
+                card.classList.remove('selected');
+            }
+        });
+
+        // Hitung diskon untuk setiap promo yang valid
+        if (validPromos.length > 0) {
+            validPromos.forEach(promo => {
+                const promoSubtotal = cart.reduce((sum, item) => {
+                    const productDetail = Object.values(products).flat().find(p => p.id === item.id);
+                    if (productDetail && productDetail.category.toLowerCase().replace(/\s/g, '-') === promo.category) {
+                        return sum + (item.price * item.quantity);
+                    }
+                    return sum;
+                }, 0);
+
+                let discountAmount = promoSubtotal * promo.discount;
+                totalDiscountAmount += discountAmount;
+                if (promo.discount > 0) {
+                    discountDetails += `<div class="summary-row promo-detail"><span>${promo.title}:</span><span>- Rp ${discountAmount.toLocaleString('id-ID')}</span></div>`;
+                } else if (promo.discountText) {
+                    discountDetails += `<div class="summary-row promo-detail"><span>${promo.title}:</span><span>${promo.discountText}</span></div>`;
+                }
+            });
+        }
+        
+        const total = subtotal - totalDiscountAmount;
+        
+        cartSubtotal.textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+        
+        // Tampilkan diskon gabungan atau pesan jika tidak ada diskon
+        const discountRow = document.getElementById('discount-row');
+        if (totalDiscountAmount > 0) {
+            discountRow.innerHTML = discountDetails;
+        } else {
+            discountRow.innerHTML = `<div class="summary-row"><span>Diskon:</span><span>Rp 0</span></div>`;
+        }
+        
+        cartTotal.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+    }
+
+    cartItemsContainer.addEventListener('click', (e) => {
+        const target = e.target;
+        const itemElement = target.closest('.cart-item-quantity') || target.closest('.cart-item-remove');
+
+        if (!itemElement) return;
+
+        const productId = parseInt(itemElement.dataset.id);
+        let item = cart.find(i => i.id === productId);
+
+        if (!item) return;
+
+        if (target.classList.contains('plus')) {
+            item.quantity++;
+        } else if (target.classList.contains('minus')) {
+            item.quantity--;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+        } else if (target.closest('.cart-item-remove')) {
+            cart = cart.filter(i => i.id !== productId);
+        }
+        updateCart();
+    });
+
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('buy-btn') || e.target.closest('.product-add')) {
+            const productCard = e.target.closest('.product-card');
+            const productId = parseInt(productCard.dataset.id);
+            addToCart(productId, 1);
+            modals['cart-icon'].style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+    });
+
+    const universitasDropdown = document.getElementById('checkout-universitas');
+    const fakultasDropdown = document.getElementById('checkout-fakultas');
+    const jurusanDropdown = document.getElementById('checkout-jurusan');
+    const paymentDropdown = document.getElementById('checkout-payment-method');
+
+    populateDropdown(universitasDropdown, universities);
+    populateDropdown(fakultasDropdown, faculties);
+    populateDropdown(jurusanDropdown, majors);
+    populateDropdown(paymentDropdown, paymentMethods);
+
+    function generateOrderId() {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let result = '';
+        for (let i = 0; i < 10; i++) {
+            result += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return result;
+    }
+
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+        if (cart.length === 0) {
+            alert('Keranjang Anda kosong.');
+            return;
+        }
+
+        const customerName = document.getElementById('checkout-name').value;
+        const customerPhone = document.getElementById('checkout-phone').value;
+        const driveLink = document.getElementById('checkout-link').value;
+        const customerEmail = document.getElementById('checkout-email').value;
+        const customerNIM = document.getElementById('checkout-nim').value;
+        const customerJurusan = document.getElementById('checkout-jurusan').value;
+        const customerFakultas = document.getElementById('checkout-fakultas').value;
+        const customerUniversitas = document.getElementById('checkout-universitas').value;
+        const deadlineDate = document.getElementById('checkout-deadline-date').value;
+        const deadlineTime = document.getElementById('checkout-deadline-time').value;
+        const paymentMethod = document.getElementById('checkout-payment-method').value;
+        const customerKeterangan = document.getElementById('checkout-keterangan').value; // Ambil nilai dari kolom Keterangan
+    const customerFormat = document.getElementById('checkout-format').value; // Ambil nilai dari kolom Format
+    
+
+        if (!customerName || !customerPhone || !customerEmail || !customerNIM || !customerJurusan || !customerFakultas || !customerUniversitas || !deadlineDate || !deadlineTime || !paymentMethod) {
+            alert('Mohon lengkapi semua data yang wajib diisi.');
+            return;
+        }
+        
+        const orderId = generateOrderId();
+        let message = "Halo Asisten Tugas, saya ingin memesan layanan berikut:\n\n";
+
+        cart.forEach(item => {
+            message += `- ${item.name} (${item.category}) x${item.quantity}\n`;
+        });
+        
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        let totalDiscountAmount = 0;
+        
+        // Menghitung total diskon lagi untuk pesan WhatsApp
+        const validPromos = claimedPromos.filter(promo => {
+            return cart.some(item => {
+                const productDetail = Object.values(products).flat().find(p => p.id === item.id);
+                if (productDetail) {
+                    return productDetail.category.toLowerCase().replace(/\s/g, '-') === promo.category;
+                }
+                return false;
+            });
+        });
+        
+        if (validPromos.length > 0) {
+            validPromos.forEach(promo => {
+                const promoSubtotal = cart.reduce((sum, item) => {
+                    const productDetail = Object.values(products).flat().find(p => p.id === item.id);
+                    if (productDetail && productDetail.category.toLowerCase().replace(/\s/g, '-') === promo.category) {
+                        return sum + (item.price * item.quantity);
+                    }
+                    return sum;
+                }, 0);
+                totalDiscountAmount += promoSubtotal * promo.discount;
+                message += `\nDiskon (${promo.title}): - Rp ${(promoSubtotal * promo.discount).toLocaleString('id-ID')}`;
+            });
+        }
+        
+        const total = subtotal - totalDiscountAmount;
+
+        message += `\n\nSubtotal: Rp ${subtotal.toLocaleString('id-ID')}\n`;
+        message += `Total Harga Akhir: Rp ${total.toLocaleString('id-ID')}\n\n`;
+
+        message += `*----------------------*\n`;
+        message += `*Detail Pemesan:*\n`;
+        message += `ID Pemesanan: *${orderId}*\n`;
+        message += `Nama: ${customerName}\n`;
+        message += `NIM: ${customerNIM}\n`;
+        message += `Jurusan: ${customerJurusan}\n`;
+        message += `Fakultas: ${customerFakultas}\n`;
+        message += `Universitas: ${customerUniversitas}\n`;
+        message += `Email: ${customerEmail}\n`;
+        message += `Nomor HP: ${customerPhone}\n`;
+        message += `Link Soal: ${driveLink || '-'}\n`;
+        message += `Deadline: ${deadlineDate} Jam ${deadlineTime}\n`;
+         message += `*Keterangan Tambahan:* ${customerKeterangan || '-'}\n`; // Masukkan Keterangan di sini
+    message += `*Format Pengumpulan:* ${customerFormat || '-'}\n`; // Masukkan Format di sini
+   
+        message += `Metode Pembayaran: ${paymentMethod}\n`;
+        message += `*----------------------*\n`;
+
+        message += `\nMohon dibantu untuk proses pemesanan ini. Terima kasih!`;
+        
+        const encodedMessage = encodeURIComponent(message);
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodedMessage}`, '_blank');
+    });
+
+    document.getElementById('revisi-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const orderId = document.getElementById('revisi-order-id').value;
+        const name = document.getElementById('revisi-name').value;
+        const phone = document.getElementById('revisi-phone').value;
+        const universitas = document.getElementById('revisi-universitas').value;
+        const fakultas = document.getElementById('revisi-fakultas').value;
+        const jurusan = document.getElementById('revisi-jurusan').value;
+        const link = document.getElementById('revisi-link').value;
+        const produk = document.getElementById('revisi-produk').value;
+        const deadlineDate = document.getElementById('revisi-deadline-date').value;
+        const deadlineTime = document.getElementById('revisi-deadline-time').value;
+        const keterangan = document.getElementById('revisi-keterangan').value;
+        
+        let isValid = true;
+        const requiredFields = ['revisi-order-id', 'revisi-name', 'revisi-phone', 'revisi-universitas', 'revisi-fakultas', 'revisi-jurusan', 'revisi-link', 'revisi-produk', 'revisi-deadline-date', 'revisi-deadline-time', 'revisi-keterangan'];
+
+        requiredFields.forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            if (!field.value) {
+                field.classList.add('required-field');
+                isValid = false;
+            } else {
+                field.classList.remove('required-field');
+            }
+        });
+
+        if (!isValid) {
+            alert('Mohon lengkapi semua data yang wajib diisi.');
+            return;
+        }
+
+        let message = "Halo Asisten Tugas, saya ingin mengajukan revisi:\n\n";
+        message += `*----------------------*\n`;
+        message += `*Informasi Revisi:*\n`;
+        message += `ID Pemesanan: *${orderId}*\n`;
+        message += `Nama: ${name}\n`;
+        message += `Nomor WhatsApp: ${phone}\n`;
+        message += `Universitas: ${universitas}\n`;
+        message += `Fakultas: ${fakultas}\n`;
+        message += `Jurusan: ${jurusan}\n`;
+        message += `Link Drive Kerja Lama: ${link}\n`;
+        message += `Jenis Produk: ${produk}\n`;
+        message += `Deadline Revisi: ${deadlineDate} Jam ${deadlineTime}\n`;
+        message += `Keterangan Revisi: ${keterangan}\n`;
+        message += `*----------------------*\n`;
+        message += `\nMohon bantuannya untuk revisi ini. Terima kasih!`;
+        
+        const encodedMessage = encodeURIComponent(message);
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodedMessage}`, '_blank');
+
+        this.reset();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const revisiUniversitasDropdown = document.getElementById('revisi-universitas');
+        const revisiFakultasDropdown = document.getElementById('revisi-fakultas');
+        const revisiJurusanDropdown = document.getElementById('revisi-jurusan');
+        populateDropdown(revisiUniversitasDropdown, universities);
+        populateDropdown(revisiFakultasDropdown, faculties);
+        populateDropdown(revisiJurusanDropdown, majors);
+    });
+
+    const testimonials = [
+        { id: 1, name: 'Budi Santoso', role: 'Mahasiswa S2', text: 'Penulisan makalahnya sangat profesional dan sesuai dengan referensi yang saya berikan. Sangat membantu sekali!', image: 'https://randomuser.me/api/portraits/men/1.jpg' },
+        { id: 2, name: 'Siti Rahayu', role: 'Mahasiswa Tingkat Akhir', text: 'Tim Asisten Tugas sangat responsif dan hasil metodenya rapi. Revisi juga ditangani dengan cepat. Rekomen!', image: 'https://randomuser.me/api/portraits/women/1.jpg' },
+        { id: 3, name: 'Joko Prasetyo', role: 'Mahasiswa S1', text: 'Tugas mata kuliah yang sulit akhirnya bisa diselesaikan dengan baik berkat jasa Asisten Tugas. Penjelasannya juga mudah dipahami.', image: 'https://randomuser.me/api/portraits/men/2.jpg' },
+        { id: 4, name: 'Dewi Lestari', role: 'Mahasiswa Akuntansi', text: 'Analisis kasus yang dibuat sangat mendalam dan logis. Nilai A untuk tugas saya! Terima kasih!', image: 'https://randomuser.me/api/portraits/women/2.jpg' },
+    ];
+
+    const testimonialSlider = document.getElementById('testimonial-slider');
+    testimonials.forEach(testimonial => {
+        const testimonialCard = document.createElement('div');
+        testimonialCard.className = 'testimonial-card';
+        testimonialCard.innerHTML = `
+            <p class="testimonial-text">"${testimonial.text}"</p>
+            <div class="testimonial-author">
+                <img src="${testimonial.image}" alt="${testimonial.name}">
+                <div class="author-info">
+                    <h4>${testimonial.name}</h4>
+                    <p>${testimonial.role}</p>
+                </div>
+            </div>
+        `;
+        testimonialSlider.appendChild(testimonialCard);
+    });
+
+    const testimonialPrev = document.getElementById('testimonial-prev');
+    const testimonialNext = document.getElementById('testimonial-next');
+    testimonialPrev.addEventListener('click', () => {
+        testimonialSlider.scrollBy({ left: -350, behavior: 'smooth' });
+    });
+    testimonialNext.addEventListener('click', () => {
+        testimonialSlider.scrollBy({ left: 350, behavior: 'smooth' });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderProducts();
+        updateCart();
+    });
+</script>
+</body>
+</html>
